@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#09090f" rx="80"/>
+  <ellipse cx="256" cy="256" rx="180" ry="70" stroke="#C4862A" stroke-width="12" fill="none"/>
+  <ellipse cx="256" cy="256" rx="180" ry="70" stroke="#C4862A" stroke-width="12" fill="none" opacity="0.7" transform="rotate(60 256 256)"/>
+  <ellipse cx="256" cy="256" rx="180" ry="70" stroke="#C4862A" stroke-width="12" fill="none" opacity="0.45" transform="rotate(-60 256 256)"/>
+  <circle cx="256" cy="256" r="28" fill="#C4862A"/>
+  <text x="256" y="440" text-anchor="middle" font-family="Georgia, serif" font-size="80" font-weight="bold" font-style="italic" fill="#C4862A">sciG</text>
+</svg>

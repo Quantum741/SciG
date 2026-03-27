@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#09090f"/>
+  <title>sciG — Physics Through the Ages</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     NAME SETUP SCREEN
+════════════════════════════════════ -->
+<div id="namesetup" class="setup-screen active">
+  <div class="setup-inner">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <ellipse cx="40" cy="40" rx="36" ry="14" stroke="#C4862A" stroke-width="2"/>
+      <ellipse cx="40" cy="40" rx="36" ry="14" stroke="#C4862A" stroke-width="2" transform="rotate(60 40 40)" opacity=".7"/>
+      <ellipse cx="40" cy="40" rx="36" ry="14" stroke="#C4862A" stroke-width="2" transform="rotate(-60 40 40)" opacity=".45"/>
+      <circle cx="40" cy="40" r="6" fill="#C4862A"/>
+    </svg>
+    <div class="setup-logo">sciG</div>
+    <div class="setup-subtitle">Physics Through the Ages</div>
+    <div class="setup-desc">2,600 years of discovery — from Archimedes to gravitational waves.</div>
+    <div class="setup-desc">What's your name?</div>
+    <input id="name-inp" class="setup-input" type="text" placeholder="Enter your name" maxlength="30"/>
+    <button class="setup-btn" onclick="App.saveName()">Start My Journey →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     HOME
+════════════════════════════════════ -->
+<div class="screen" id="home">
+  <div class="page">
+    <div class="home-hero">
+      <div class="greeting" id="greeting">Welcome</div>
+      <div class="hero-title">The story of <span>physics</span> awaits.</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num" id="s-ep">0</div><div class="stat-lbl">Episodes read</div></div>
+        <div class="stat-card"><div class="stat-num" id="s-str">1</div><div class="stat-lbl">Streak 🔥</div></div>
+        <div class="stat-card"><div class="stat-num" id="s-pct">0%</div><div class="stat-lbl">Complete</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Today in Physics</div>
+        <div class="section-date" id="today-dt"></div>
+      </div>
+      <div class="today-card" onclick="App.openTodayEp()">
+        <div class="today-label">On this day</div>
+        <div class="today-title" id="today-tt">Loading…</div>
+        <div class="today-meta" id="today-mt"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title" style="margin-bottom:10px">Continue Your Journey</div>
+      <div class="mini-row" id="feat-eps"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title" style="margin-bottom:10px">Explore</div>
+      <div class="explore-grid">
+        <div class="explore-card" onclick="App.openScr('world-tour')"><div class="ex-ico">🗺️</div><div class="ex-title">World Tour</div><div class="ex-sub">Where physics was born</div></div>
+        <div class="explore-card" onclick="App.openScr('rivalry')"><div class="ex-ico">⚔️</div><div class="ex-title">Rivalries</div><div class="ex-sub">Science's great battles</div></div>
+        <div class="explore-card" onclick="App.openScr('what-if')"><div class="ex-ico">🔭</div><div class="ex-title">What If?</div><div class="ex-sub">Alternate history</div></div>
+        <div class="explore-card" onclick="App.openScr('top50')"><div class="ex-ico">🏆</div><div class="ex-title">Top 50</div><div class="ex-sub">Greatest discoveries</div></div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-bottom:8px">
+      <div class="section-title" style="margin-bottom:10px">Your Badges</div>
+      <div class="badges-grid" id="home-bdg"></div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="App.goTab('home')"><div class="nav-ico">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item" onclick="App.goTab('timeline')"><div class="nav-ico">📅</div><div class="nav-lbl">Timeline</div></div>
+    <div class="nav-item" onclick="App.goTab('episodes')"><div class="nav-ico">📖</div><div class="nav-lbl">Episodes</div></div>
+    <div class="nav-item" onclick="App.goTab('search')"><div class="nav-ico">🔍</div><div class="nav-lbl">Search</div></div>
+    <div class="nav-item" onclick="App.goTab('about')"><div class="nav-ico">👤</div><div class="nav-lbl">About</div></div>
+  </nav>
+</div>
+
+<!-- ════════════════════════════════════
+     TIMELINE
+════════════════════════════════════ -->
+<div class="screen" id="timeline">
+  <div class="top-bar"><div class="top-title">Timeline</div></div>
+  <div class="page" id="tl-body"></div>
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="App.goTab('home')"><div class="nav-ico">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item active" onclick="App.goTab('timeline')"><div class="nav-ico">📅</div><div class="nav-lbl">Timeline</div></div>
+    <div class="nav-item" onclick="App.goTab('episodes')"><div class="nav-ico">📖</div><div class="nav-lbl">Episodes</div></div>
+    <div class="nav-item" onclick="App.goTab('search')"><div class="nav-ico">🔍</div><div class="nav-lbl">Search</div></div>
+    <div class="nav-item" onclick="App.goTab('about')"><div class="nav-ico">👤</div><div class="nav-lbl">About</div></div>
+  </nav>
+</div>
+
+<!-- ════════════════════════════════════
+     EPISODES
+════════════════════════════════════ -->
+<div class="screen" id="episodes">
+  <div class="top-bar"><div class="top-title">Episodes</div></div>
+  <div class="era-filter" id="era-filter"></div>
+  <div class="page" style="padding-top:0" id="ep-list"></div>
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="App.goTab('home')"><div class="nav-ico">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item" onclick="App.goTab('timeline')"><div class="nav-ico">📅</div><div class="nav-lbl">Timeline</div></div>
+    <div class="nav-item active" onclick="App.goTab('episodes')"><div class="nav-ico">📖</div><div class="nav-lbl">Episodes</div></div>
+    <div class="nav-item" onclick="App.goTab('search')"><div class="nav-ico">🔍</div><div class="nav-lbl">Search</div></div>
+    <div class="nav-item" onclick="App.goTab('about')"><div class="nav-ico">👤</div><div class="nav-lbl">About</div></div>
+  </nav>
+</div>
+
+<!-- ════════════════════════════════════
+     SEARCH
+════════════════════════════════════ -->
+<div class="screen" id="search">
+  <div class="search-top">
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input class="search-inp" id="s-inp" type="text" placeholder="Search scientists, years, topics…" oninput="App.doSearch(this.value)"/>
+    </div>
+    <div class="sf-row">
+      <button class="sf-btn active" onclick="App.setSF('all',this)">All</button>
+      <button class="sf-btn" onclick="App.setSF('episode',this)">Episodes</button>
+      <button class="sf-btn" onclick="App.setSF('scientist',this)">Scientists</button>
+      <button class="sf-btn" onclick="App.setSF('theory',this)">Theories</button>
+      <button class="sf-btn" onclick="App.setSF('experiment',this)">Experiments</button>
+    </div>
+  </div>
+  <div class="sr-wrap" id="sr-wrap">
+    <div class="s-empty"><p>Start searching…</p><small>Try "Newton", "1905", "gravity", "Italy"</small></div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="App.goTab('home')"><div class="nav-ico">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item" onclick="App.goTab('timeline')"><div class="nav-ico">📅</div><div class="nav-lbl">Timeline</div></div>
+    <div class="nav-item" onclick="App.goTab('episodes')"><div class="nav-ico">📖</div><div class="nav-lbl">Episodes</div></div>
+    <div class="nav-item active" onclick="App.goTab('search')"><div class="nav-ico">🔍</div><div class="nav-lbl">Search</div></div>
+    <div class="nav-item" onclick="App.goTab('about')"><div class="nav-ico">👤</div><div class="nav-lbl">About</div></div>
+  </nav>
+</div>
+
+<!-- ════════════════════════════════════
+     ABOUT
+════════════════════════════════════ -->
+<div class="screen" id="about">
+  <div class="page">
+    <div class="about-hero">
+      <div class="about-logo">sciG</div>
+      <div class="about-ver">v1.0 · Physics History PWA</div>
+      <div class="about-desc">The world's first complete physics history app. 2,600 years of discovery.</div>
+    </div>
+    <div class="about-sec">
+      <div class="about-sec-t">Your Progress</div>
+      <div class="prog-box">
+        <div class="prog-lbl"><span>Overall completion</span><span id="ab-pct">0%</span></div>
+        <div class="prog-bg"><div class="prog-fill" id="ab-bar" style="width:0%"></div></div>
+        <div class="prog-lbl" style="margin-top:10px"><span>Episodes read</span><span id="ab-cnt">0/0</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="about-sec-t" style="margin-bottom:8px">Badges</div>
+        <div class="badges-grid" id="ab-bdg"></div>
+      </div>
+    </div>
+    <div class="about-sec">
+      <div class="about-sec-t">Explore</div>
+      <div class="about-item" onclick="App.openScr('scientists')"><span class="ab-lbl">👨‍🔬 Scientists Directory</span><span class="ab-val">A–Z →</span></div>
+      <div class="about-item" onclick="App.openScr('world-tour')"><span class="ab-lbl">🗺️ Physics World Tour</span><span class="ab-val">Map →</span></div>
+      <div class="about-item" onclick="App.openScr('rivalry')"><span class="ab-lbl">⚔️ Scientist vs Scientist</span><span class="ab-val">Rivalries →</span></div>
+      <div class="about-item" onclick="App.openScr('top50')"><span class="ab-lbl">🏆 Top 50 Discoveries</span><span class="ab-val">Ranked →</span></div>
+      <div class="about-item" onclick="App.openScr('what-if')"><span class="ab-lbl">🔭 What If? History</span><span class="ab-val">Read →</span></div>
+      <div class="about-item" onclick="App.openScr('leaderboard')"><span class="ab-lbl">🏅 Global Leaderboard</span><span class="ab-val">Rank →</span></div>
+      <div class="about-item" onclick="App.openScr('contribute')"><span class="ab-lbl">🌍 Contribute</span><span class="ab-val">Submit →</span></div>
+    </div>
+    <div class="about-sec">
+      <div class="about-sec-t">Settings</div>
+      <div class="about-item">
+        <span class="ab-lbl">Font Size</span>
+        <div class="font-ctrl">
+          <button class="font-btn" onclick="App.chgFont(-1)">A−</button>
+          <span class="font-val" id="fs-v">16</span>
+          <button class="font-btn" onclick="App.chgFont(1)">A+</button>
+        </div>
+      </div>
+      <div class="about-item"><span class="ab-lbl">Reading Streak</span><span class="ab-val" id="ab-str">1 day 🔥</span></div>
+      <div class="about-item" onclick="App.resetProg()"><span class="ab-lbl" style="color:#e07070">Reset Progress</span><span class="ab-val">↺</span></div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item" onclick="App.goTab('home')"><div class="nav-ico">🏠</div><div class="nav-lbl">Home</div></div>
+    <div class="nav-item" onclick="App.goTab('timeline')"><div class="nav-ico">📅</div><div class="nav-lbl">Timeline</div></div>
+    <div class="nav-item" onclick="App.goTab('episodes')"><div class="nav-ico">📖</div><div class="nav-lbl">Episodes</div></div>
+    <div class="nav-item" onclick="App.goTab('search')"><div class="nav-ico">🔍</div><div class="nav-lbl">Search</div></div>
+    <div class="nav-item active" onclick="App.goTab('about')"><div class="nav-ico">👤</div><div class="nav-lbl">About</div></div>
+  </nav>
+</div>
+
+<!-- ════════════════════════════════════
+     OVERLAY SCREENS
+════════════════════════════════════ -->
+<div class="screen overlay" id="ep-detail">
+  <div class="back-bar">
+    <button class="back-btn" onclick="App.closeScr('ep-detail')">← Back</button>
+    <span class="back-lbl" id="ep-blbl"></span>
+  </div>
+  <!-- Toggle for Story Mode / Structured Mode -->
+  <div class="mode-toggle">
+    <button class="mode-btn active" data-mode="structured">📘 Structured Mode</button>
+    <button class="mode-btn" data-mode="story">🎬 Story Mode</button>
+  </div>
+  <div id="ep-dbody"></div>
+</div>
+
+<div class="screen overlay" id="sci-profile">
+  <div class="back-bar"><button class="back-btn" onclick="App.closeScr('sci-profile')">← Back</button><span class="back-lbl">Scientist Profile</span></div>
+  <div id="sp-body"></div>
+</div>
+
+<div class="screen overlay" id="scientists">
+  <div class="back-bar"><button class="back-btn" onclick="App.closeScr('scientists')">← Back</button><span class="back-lbl">Scientists Directory</span></div>
+  <div class="sci-grid" id="sci-grid"></div>
+</div>
+
+<div class="screen overlay" id="world-tour">
+  <div class="back-bar"><button class="back-btn" onclick="App.closeScr('world-tour')">← Back</button><span class="back-lbl">Physics World Tour</span></div>
+  <div class="map-ph"><div style="font-size:44px;margin-bottom:10px">🗺️</div><div class="map-title">Physics Around the World</div><div class="map-sub">Every discovery pinned to its origin</div></div>
+  <div id="wt-list"></div>
+</div>
+
+<div class="screen overlay" id="rivalry">
+  <div class="back-bar"><button class="back-btn" onclick="App.closeScr('rivalry')">← Back</button><span class="back-lbl">Scientist vs Scientist</span></div>
+  <div id="riv-body"></div>
+</div>
+
+<div class="screen overlay" id="what-if">
+  <div class="back-bar"><button class="back-btn" onclick="App.closeScr('what-if')">← Back</button><span class="back-lbl">What If? — Alternate History</span></div>
+  <div style="padding:14px 20px 4px"><div style="font-size:20px;font-weight:bold;color:#ede8e0;font-style:italic;margin-bottom:4px">Rewriting Physics History</div><div style="font-size:12px;color:#555568;font-family:Arial">What if key discoveries never happened?</div></div>
+  <div id="wi-body"></div>
+</div>
+
+<div class="screen overlay" id="top50">
+  <div class="back-bar"><button class="back-btn" onclick="App.closeScr('top50')">← Back</button><span class="back-lbl">Top 50 Greatest Discoveries</span></div>
+  <div id="t50-body"></div>
+</div>
+
+<div class="screen overlay" id="leaderboard">
+  <div class="back-bar"><button class="back-btn" onclick="App.closeScr('leaderboard')">← Back</button><span class="back-lbl">Global Leaderboard</span></div>
+  <div id="lb-body"></div>
+</div>
+
+<div class="screen overlay" id="contribute">
+  <div class="back-bar"><button class="back-btn" onclick="App.closeScr('contribute')">← Back</button><span class="back-lbl">Contribute to sciG</span></div>
+  <div class="cf-wrap">
+    <div style="font-size:19px;font-weight:bold;color:#ede8e0;font-style:italic;margin-bottom:4px">Help us grow</div>
+    <div style="font-size:12px;color:#555568;font-family:Arial;margin-bottom:14px">Submit corrections, missing discoveries, or new scientists.</div>
+    <label class="cf-lbl">Type</label>
+    <select class="cf-inp"><option>Correction to existing episode</option><option>New discovery</option><option>New scientist profile</option></select>
+    <label class="cf-lbl">Subject</label>
+    <input class="cf-inp" type="text" placeholder="e.g. Newton's Principia 1687"/>
+    <label class="cf-lbl">Your contribution</label>
+    <textarea class="cf-ta" placeholder="Describe what you are adding or correcting…"></textarea>
+    <label class="cf-lbl">Your name (optional)</label>
+    <input class="cf-inp" type="text" placeholder="Your name"/>
+    <button class="cf-sub" onclick="alert('Thank you! Submitted for review.')">Submit Contribution</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     SCRIPTS — modular data loading
+════════════════════════════════════ -->
+<script src="data/eras.js"></script>
+<script src="data/scientists.js"></script>
+<script src="data/episodes_ancient.js"></script>
+<script src="data/episodes_islamic.js"></script>
+<script src="data/episodes_renaissance.js"></script>
+<script src="data/episodes_classical.js"></script>
+<script src="data/episodes_electromagnetic.js"></script>
+<script src="data/episodes_modern.js"></script>
+<script src="data/episodes_quantum.js"></script>
+<script src="data/episodes_contemporary.js"></script>
+<script src="data/supplementary.js"></script>
+
+<!-- Combine episodes into a single array -->
+<script>
+  const EPISODES = [
+    ...(window.EPISODES_ANCIENT || []),
+    ...(window.EPISODES_ISLAMIC || []),
+    ...(window.EPISODES_RENAISSANCE || []),
+    ...(window.EPISODES_CLASSICAL || []),
+    ...(window.EPISODES_ELECTROMAGNETIC || []),
+    ...(window.EPISODES_MODERN || []),
+    ...(window.EPISODES_QUANTUM || []),
+    ...(window.EPISODES_CONTEMPORARY || [])
+  ];
+  EPISODES.sort((a, b) => a.ys - b.ys);
+  window.EPISODES = EPISODES;
+</script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
